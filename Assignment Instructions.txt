@@ -1,0 +1,21 @@
+Data Governance With SQL
+
+In this assignment, you will examine an internal IT asset management database that contains:
+
+- Employee (user) records
+- Company-owned hardware assets
+- Software licenses subject to contractual and usage restrictions
+
+You will use SQL to perform analytical procedures that simulate the work of an accountant or auditor assessing whether data governance policies are being followed. This exercise emphasizes how accountants can use data queries to:
+
+- Detect control weaknesses
+- Identify policy violations
+- Evaluate accountability for organizational resources
+- Support governance and oversight functions
+- Entity-Relationship Diagram of the Database
+
+The Entity-Relationship Diagram (ERD) shows how information about departments, users, hardware assets, and software licenses is organized and connected. Each box represents a table, and each line represents a relationship between tables. The symbols on the lines indicate how many records can be related. For example, a department can have many users, but each user belongs to one department. Hardware assets and users are connected through the asset_assignments table, which records the history of who was assigned which asset and when. If return_date is NULL, the asset is currently assigned. Otherwise, the row represents a past assignment. Software licenses may be assigned to a user or left unassigned.
+
+When writing queries, pay close attention to primary keys (PK) and foreign keys (FK). Foreign keys show you how to join tables correctly. For example, users.department_id links to departments.department_id, and asset_assignments.user_id links to users.user_id.
+
+Note on dates: All date columns use the TEXT data type. SQLite does not have a built-in DATE or DATETIME type, so dates are stored as text values (typically in YYYY-MM-DD format). You can still filter, sort, and compare dates correctly as long as they follow a consistent format.
